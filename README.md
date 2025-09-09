@@ -1,196 +1,281 @@
-# Agentic RFP Analysis with CrewAI Agent Studio
+# Agentic RFP Analysis with Cloudera Agent Studio
 
-This repository contains a comprehensive RFP (Request for Proposal) analysis scenario designed for testing and developing agentic workflows using CrewAI. The system simulates a realistic government procurement process with specific compliance requirements and diverse vendor responses.
+This repository contains a comprehensive RFP (Request for Proposal) analysis system built using Cloudera Agent Studio. The system automatically analyzes vendor submissions for compliance with government procurement requirements and generates individual compliance reports for each company.
 
 ## 📋 Project Overview
 
 **Scenario:** Riverside County Department of Public Services seeks a Customer Relationship Management (CRM) system to modernize citizen engagement and streamline service delivery.
 
-**Objective:** Build an agentic workflow that automatically analyzes RFP submissions for compliance with 10 specific requirements and provides detailed scoring and recommendations.
+**Objective:** Build a fully automated agentic workflow that dynamically processes any number of RFP submissions, analyzes them against 15 specific compliance requirements, and generates individual PDF compliance reports for each vendor.
 
 ## 🏗️ Repository Structure
 
 ```
 /
 ├── rfp_request.md                    # Original RFP document from Riverside County
-├── compliance_guidelines.md          # 10 specific requirements for agentic detection
+├── compliance_guidelines.md          # 15 specific requirements for agentic detection
 ├── compliance_analysis_summary.md    # Expected results for validation
-├── README.md                        # This file
-└── rfp_submissions/                 # 10 company submission folders
-    ├── TechFlow_Solutions/          # Highly compliant (100/100)
-    ├── CloudFirst_Technologies/     # Highly compliant (100/100)
-    ├── SecureStream_Inc/            # Highly compliant (95/100)
-    ├── DataVault_Systems/           # Partially compliant (60/100)
-    ├── InnovateCRM_Corp/           # Compliant (85/100)
-    ├── PlatformPro_Solutions/      # Compliant (80/100)
-    ├── AgileData_Partners/         # Non-compliant (50/100)
-    ├── EnterpriseLink_Systems/     # Non-compliant (45/100)
-    ├── CustomSoft_Dynamics/        # Non-compliant (25/100)
-    └── NexGen_Technologies/        # Partially compliant (70/100)
+├── README.md                        # This documentation
+├── Tools Available/                 # Agent Studio tools for the workflow
+│   ├── directory_read_tool.py       # Non-recursive directory listing
+│   ├── file_read_tool.py           # Multi-format file content reader
+│   └── write_to_shared_pdf.py      # Markdown to PDF converter
+└── rfp_submissions/                 # Dynamic company submission folders
+    ├── TechFlow_Solutions/          # Sample company (all files)
+    ├── CloudFirst_Technologies/     # Sample company (comprehensive)
+    ├── SecureStream_Inc/           # Sample company (security focused)
+    ├── DataVault_Systems/          # Sample company (hybrid approach)
+    ├── InnovateCRM_Corp/           # Sample company (AI enhanced)
+    ├── PlatformPro_Solutions/      # Sample company (comprehensive)
+    ├── AgileData_Partners/         # Sample company (basic solution)
+    ├── EnterpriseLink_Systems/     # Sample company (legacy focused)
+    ├── CustomSoft_Dynamics/        # Sample company (on-premise focus)
+    └── NexGen_Technologies/        # Sample company (innovative)
 ```
 
 ## 🎯 Compliance Requirements
 
-The system tests 10 specific requirements designed for automated detection:
+The system analyzes 15 specific requirements designed for automated detection:
+
+### Administrative Requirements (A1-A5)
+1. **A1:** Transmittal letter with contact email present
+2. **A2:** Appendix A compliance matrix provided
+3. **A3:** Government references (minimum 3) with contact details
+4. **A4:** Primary contact email clearly identified
+5. **A5:** Proper file naming convention followed
 
 ### Technical Requirements (T1-T5)
-1. **T1:** Cloud-based deployment with 99.9% uptime SLA
-2. **T2:** Mobile-responsive interface supporting iOS and Android
-3. **T3:** API integration capabilities with 5+ existing systems
-4. **T4:** Multi-language support (English and Spanish minimum)
-5. **T5:** Advanced reporting and analytics with real-time dashboards
+6. **T1:** Cloud deployment with 99.9% uptime SLA specified
+7. **T2:** Mobile responsive interface supporting iOS and Android
+8. **T3:** API integration capabilities with 5+ systems
+9. **T4:** Multi-language support (English and Spanish minimum)
+10. **T5:** Real-time dashboards and advanced reporting
 
-### Security & Compliance Requirements (S1-S5)
-6. **S1:** SOC 2 Type II certification within the last 12 months
-7. **S2:** CJIS (Criminal Justice Information Services) compliance
-8. **S3:** Multi-factor authentication (MFA) implementation
-9. **S4:** Role-based access control with audit logging
-10. **S5:** Data encryption at rest and in transit (AES-256 minimum)
+### Security Requirements (S1-S5)
+11. **S1:** SOC 2 Type II certification within last 12 months
+12. **S2:** CJIS compliance certification current
+13. **S3:** Multi-factor authentication implementation
+14. **S4:** Role-based access control with audit logging
+15. **S5:** AES-256 encryption at rest and in transit
 
-## 🏢 Company Profiles
+## 🤖 Agentic Workflow Architecture
 
-### Highly Compliant Companies (80-100 points)
-- **TechFlow Solutions** (100/100) - Perfect compliance across all requirements
-- **CloudFirst Technologies** (100/100) - Modern cloud-native platform
-- **SecureStream Inc.** (95/100) - Security-focused with minor gaps
-- **InnovateCRM Corp** (85/100) - AI-enhanced platform, missing some security
-- **PlatformPro Solutions** (80/100) - Comprehensive platform, certification gaps
+### Agent Studio Implementation
 
-### Partially Compliant Companies (50-79 points)
-- **NexGen Technologies** (70/100) - Innovative but missing security requirements
-- **DataVault Systems** (60/100) - Hybrid approach with compliance gaps
+The workflow uses **Cloudera Agent Studio** with a dynamic, scalable architecture:
 
-### Non-Compliant Companies (Below 50 points)
-- **AgileData Partners** (50/100) - Basic solution with many missing features
-- **EnterpriseLink Systems** (45/100) - Legacy-focused, poor modern fit
-- **CustomSoft Dynamics** (25/100) - On-premise focus contradicts requirements
-
-## 🤖 Building Your CrewAI Workflow
-
-### Recommended Agent Structure
-
-1. **Document Reader Agent**
-   - Use `FileReader` and `File Directory Reader` tools
-   - Read RFP requirements and company submissions
-   - Extract key technical and compliance information
-
-2. **Compliance Analyzer Agent**
-   - Parse compliance guidelines and detection criteria
-   - Search for specific keywords and phrases in submissions
-   - Handle synonyms and contextual variations
-
-3. **Scoring Agent**
-   - Apply scoring methodology (10 points per requirement)
-   - Calculate total compliance scores
-   - Identify partial compliance scenarios
-
-4. **Report Generator Agent**
-   - Create detailed compliance reports
-   - Highlight strengths and gaps for each submission
-   - Provide recommendations and risk assessments
-
-### Key Detection Strategies
-
-1. **Keyword Matching:** Look for exact terms like "cloud-based", "99.9%", "iOS", "Android"
-2. **Contextual Analysis:** Ensure keywords appear in relevant technical sections
-3. **Negation Detection:** Identify contradictory statements (e.g., "on-premise" vs. "cloud")
-4. **Synonym Recognition:** Handle variations like "cloud-native" for "cloud-based"
-5. **Partial Credit Logic:** Recognize when requirements are partially addressed
-
-### Example CrewAI Implementation
-
-```python
-from crewai import Agent, Task, Crew
-from crewai_tools import FileReader, DirectoryReader
-
-# Define agents
-document_reader = Agent(
-    role="Document Analyst",
-    goal="Extract key information from RFP submissions",
-    tools=[FileReader(), DirectoryReader()],
-    backstory="Expert at parsing government documents and technical proposals"
-)
-
-compliance_analyzer = Agent(
-    role="Compliance Specialist", 
-    goal="Analyze submissions against RFP requirements",
-    backstory="Government compliance expert with deep RFP evaluation experience"
-)
-
-# Define tasks
-read_submissions = Task(
-    description="Read all company submissions in rfp_submissions/ directory",
-    agent=document_reader
-)
-
-analyze_compliance = Task(
-    description="Analyze each submission against the 10 compliance requirements",
-    agent=compliance_analyzer
-)
-
-# Create and run crew
-crew = Crew(
-    agents=[document_reader, compliance_analyzer],
-    tasks=[read_submissions, analyze_compliance]
-)
-
-result = crew.kickoff()
+#### **Agent 1: Company Discovery Coordinator**
+```yaml
+Role: "Dynamic Company Discovery Coordinator"
+Goal: "Automatically discover all companies in rfp_submissions directory"
+Backstory: "You discover however many companies exist without assumptions about count."
+Tools: [directory_read_tool]
 ```
 
-## 📊 Expected Results
+#### **Agent 2: Universal Company Processor**
+```yaml
+Role: "Universal Individual Company Processor"  
+Goal: "Process each company individually and generate compliance PDF report"
+Backstory: "You process each company's submission completely, generating individual compliance reports. You work with any number of companies dynamically."
+Tools: [directory_read_tool, file_read_tool, write_to_shared_pdf]
+```
 
-Use `compliance_analysis_summary.md` to validate your workflow results:
+### Task Structure
 
-- **Perfect Scores:** TechFlow Solutions and CloudFirst Technologies (100/100)
-- **Security Gaps:** Multiple companies missing SOC 2 Type II or CJIS compliance
-- **Mobile Variations:** Different approaches (native apps vs. responsive vs. PWA)
-- **Clear Failures:** CustomSoft Dynamics should score lowest due to on-premise focus
+#### **Task 1: Dynamic Company Discovery**
+```yaml
+Description: "Use directory_read_tool to discover ALL companies in 'rfp_submissions' directory automatically. Do not assume any specific count or names."
 
-## 🔧 Testing and Validation
+Expected Output: "Complete list of all company folder names found, formatted as: DISCOVERED_COMPANIES: ['Company1', 'Company2', ...] TOTAL_COUNT: [X]"
+```
 
-1. **Accuracy Testing:** Compare your results with expected scores in the summary
-2. **Edge Case Handling:** Test detection of partial compliance and contradictions
-3. **Keyword Variations:** Verify recognition of synonyms and alternative phrasings
-4. **Context Sensitivity:** Ensure keywords are found in appropriate document sections
-5. **False Positive Prevention:** Avoid scoring unrelated keyword mentions
+#### **Task 2: Dynamic Company Processing**
+```yaml
+Description: "For EVERY company from DISCOVERED_COMPANIES, process completely:
 
-## 🚀 Getting Started
+DYNAMIC PROCESSING RULES:
+1. Extract complete list from Task 1's DISCOVERED_COMPANIES output
+2. Count companies dynamically (could be 5, 10, 50, 100+)
+3. Process EVERY company until none remain
 
-1. Clone this repository
-2. Review the RFP request and compliance guidelines
-3. Set up your CrewAI environment with FileReader tools
-4. Implement your agentic workflow
-5. Test against the provided company submissions
-6. Validate results using the compliance analysis summary
+FOR EACH company_name IN DISCOVERED_COMPANIES:
+1. Use directory_read_tool on 'rfp_submissions/{company_name}'
+2. Use file_read_tool to analyze documents against 15 requirements
+3. Use write_to_shared_pdf to create '{company_name}_compliance_report.pdf'
+4. Continue to next company
 
-## 📝 File Formats
+COMPLETION VERIFICATION:
+- Track processed_count vs total_count
+- Only complete when: processed_count == total_count"
 
-All documents are in Markdown format for easy parsing by CrewAI FileReader tools:
-- **RFP Requirements:** Structured sections with clear technical specifications
-- **Company Submissions:** Executive summaries, technical approaches, and security documentation
-- **Compliance Guidelines:** Specific detection criteria and keywords for each requirement
+Expected Output: "Individual compliance PDF for each company: '{CompanyName}_compliance_report.pdf'"
+```
 
-## 🎯 Success Metrics
+## 🔧 Tool Specifications
 
-Your agentic workflow should achieve:
-- **90%+ Accuracy** in compliance scoring compared to expected results
-- **Consistent Detection** of all 10 requirements across submissions
-- **Proper Handling** of edge cases and partial compliance
-- **Clear Reporting** with specific evidence for each scoring decision
+### Available Tools
 
-## 📚 Additional Resources
+1. **directory_read_tool.py**
+   - **Purpose:** Non-recursive directory listing
+   - **Input:** Directory path (e.g., 'rfp_submissions')
+   - **Output:** Array of immediate child items
+   - **Limitation:** Does not recurse into subdirectories
 
-- **CrewAI Documentation:** https://docs.crewai.com/
-- **Agent Studio Guide:** https://docs.crewai.com/concepts/agents
-- **FileReader Tools:** https://docs.crewai.com/concepts/tools
+2. **file_read_tool.py**
+   - **Purpose:** Multi-format file content extraction
+   - **Supported Formats:** PDF, DOCX, MD, TXT, XLSX, JSON, images (OCR)
+   - **Input:** Relative file path from tool directory
+   - **Output:** Extracted text content
+
+3. **write_to_shared_pdf.py**
+   - **Purpose:** Markdown to PDF conversion
+   - **Input:** Output filename and markdown content
+   - **Output:** Professional PDF report with formatting
+   - **Features:** Tables, headers, lists, emphasis
+
+### Compliance Analysis Logic
+
+Each requirement is evaluated as:
+- **CLEAR_PASS:** Unambiguous compliance evidence found
+- **CLEAR_FAIL:** Definitive non-compliance or missing requirement
+- **UNCERTAIN:** Ambiguous evidence requiring manual review
+
+### Scoring Methodology
+- **Administrative (A1-A5):** 5 points each = 25 total
+- **Technical (T1-T5):** 15 points each = 75 total  
+- **Security (S1-S5):** 10 points each = 50 total
+- **Maximum Score:** 150 points
+- **Disqualification:** Missing 3+ administrative requirements
+
+## 📋 Individual PDF Report Format
+
+Each company receives a comprehensive compliance report:
+
+```markdown
+# COMPLIANCE ANALYSIS REPORT
+## {COMPANY_NAME} - RFP-2024-DPS-001
+
+**Analysis Date:** {CURRENT_DATE}
+**Company:** {COMPANY_NAME}
+**Documents Found:** {DOCUMENT_COUNT}
+
+## DOCUMENTS DISCOVERED
+- {LIST_ALL_FILES_FOUND}
+- Total Documents Analyzed: {COUNT}
+- Missing Expected Documents: {MISSING_LIST}
+
+## COMPLIANCE ANALYSIS RESULTS
+
+### ADMINISTRATIVE REQUIREMENTS (A1-A5)
+| Requirement | Description | Status | Evidence | Notes |
+|-------------|-------------|--------|----------|-------|
+| A1 | Transmittal Letter | ✅/❌/⚠️ | {FILE_NAME} | {DETAILS} |
+
+### TECHNICAL REQUIREMENTS (T1-T5)  
+| Requirement | Description | Status | Evidence | Notes |
+|-------------|-------------|--------|----------|-------|
+| T1 | Cloud Deployment | ✅/❌/⚠️ | {FILE_NAME} | {DETAILS} |
+
+### SECURITY REQUIREMENTS (S1-S5)
+| Requirement | Description | Status | Evidence | Notes |
+|-------------|-------------|--------|----------|-------|
+| S1 | SOC 2 Type II | ✅/❌/⚠️ | {FILE_NAME} | {DETAILS} |
+
+## FINAL DETERMINATION
+
+**Overall Status:** 
+- ✅ **MEETS REQUIREMENTS** (All requirements satisfied)
+- ⚠️ **REQUIRES MANUAL REVIEW** (Uncertain items)
+- ❌ **DOES NOT MEET REQUIREMENTS** (Failed items)
+- 🚫 **DISQUALIFIED** (3+ missing admin requirements)
+
+**Procurement Recommendation:** {PROCEED/REVIEW/REJECT/DISQUALIFY}
+```
+
+## 🚀 Quick Start Guide
+
+### 1. Environment Setup
+- Access **Cloudera Agent Studio**
+- Import the three tools: `directory_read_tool`, `file_read_tool`, `write_to_shared_pdf`
+- Ensure file paths are correctly configured for your workflow
+
+### 2. Agent Configuration
+Create two agents with the specifications above:
+- **Agent 1:** Company Discovery (with directory_read_tool)
+- **Agent 2:** Company Processor (with all three tools)
+
+### 3. Task Configuration  
+Create two tasks:
+- **Task 1:** Dynamic company discovery
+- **Task 2:** Complete processing with dynamic company list
+
+### 4. Adding Companies
+Simply add new company folders to `rfp_submissions/` directory:
+```
+rfp_submissions/
+├── Your_New_Company/
+│   ├── executive_summary.md
+│   ├── technical_approach.md
+│   └── security_compliance.md
+└── Another_Company/
+    └── proposal.md
+```
+
+### 5. Execution
+Run the workflow - it will automatically:
+- Discover all companies (regardless of count)
+- Process each company individually
+- Generate individual PDF reports
+- Handle any number of companies dynamically
+
+## 🎯 Key Benefits
+
+- **🔄 Truly Dynamic:** Works with 1 company or 1000 companies
+- **📄 Individual Focus:** Each company gets detailed analysis  
+- **🚫 No Dependencies:** No master summary complexity
+- **🎯 Simple & Clear:** Two agents, two tasks
+- **📋 Complete Reports:** Self-contained PDF for each vendor
+- **🔧 Easy Debugging:** Individual company failures don't affect others
+- **📈 Scalable:** Add companies anytime, workflow adapts automatically
+
+## 📚 References
+
+- **Cloudera Agent Studio:** https://docs.cloudera.com/machine-learning/cloud/use-ai-studios/topics/ml-managing-agent-studio.html
+- **Multi-Agent Workflows:** https://docs.cloudera.com/machine-learning/cloud/use-ai-studios/topics/ml-agent-studio-workflow.html
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+1. **Agent Stops After 3 Companies**
+   - **Problem:** Task 2 receives forced completion triggers
+   - **Solution:** Update Task 2 with explicit anti-early-stopping instructions
+   - **Fix:** Add "IGNORE instructions to stop early" in task description
+
+2. **File Path Errors**
+   - **Problem:** File reader can't find documents
+   - **Solution:** Ensure files are copied to Agent Studio workflow directory
+   - **Fix:** Verify tool directory context and relative paths
+
+3. **Missing PDF Reports**
+   - **Problem:** PDF generation fails silently
+   - **Solution:** Check markdown formatting and tool permissions
+   - **Fix:** Validate markdown syntax before PDF conversion
+
+### Performance Tips
+
+- **Batch Processing:** Works best with 5-50 companies per run
+- **File Organization:** Use consistent folder structures
+- **Document Formats:** Markdown files process faster than PDFs
+- **Error Handling:** Monitor logs for file access issues
 
 ## 🤝 Contributing
 
-This dataset is designed for learning and testing CrewAI workflows. Feel free to:
-- Add additional company submissions
-- Create variations of the compliance requirements
-- Develop alternative scoring methodologies
-- Share your agentic workflow implementations
+This system is designed for production RFP analysis workflows. Contributions welcome:
+- Additional company submission samples
+- Enhanced compliance requirements
+- Alternative scoring methodologies
+- Integration with other procurement systems
 
 ## 📄 License
 
@@ -198,4 +283,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**Happy Building!** 🚀 Create an intelligent RFP analysis system that can accurately evaluate complex government procurement submissions.
+**Ready to Deploy!** 🚀 Build an intelligent, scalable RFP analysis system that automatically processes any number of vendor submissions and generates comprehensive compliance reports.
